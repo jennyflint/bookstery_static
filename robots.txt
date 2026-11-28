@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /auth/
+Disallow: /dashboard
+Disallow: /book/
+Disallow: /ua/
+
+Sitemap: https://bookstery.com/sitemap.xml

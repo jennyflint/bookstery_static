@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bookstery — Turn Books (EPUB, FB2, TXT) into Messenger Chats</title>
+<meta name="description" content="Upload an EPUB, FB2, or TXT book and Bookstery turns its dialogue into a messenger chat with avatars and bubbles. Export to HTML, PDF, EPUB. Free to start.">
+<meta name="theme-color" content="#1c2d5a">
+<link rel="icon" href="/favicon.ico" sizes="any">
+
+<!-- Canonical & hreflang -->
+<link rel="canonical" href="https://bookstery.com/">
+<link rel="alternate" hreflang="en" href="https://bookstery.com/">
+<link rel="alternate" hreflang="uk" href="https://bookstery.com/uk/">
+<link rel="alternate" hreflang="x-default" href="https://bookstery.com/">
+
+<!-- Link previews (Discord, Telegram, Slack, Facebook, X...). URLs must be absolute. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bookstery">
+<meta property="og:url" content="https://bookstery.com/">
+<meta property="og:title" content="Bookstery — A book that reads like a chat">
+<meta property="og:description" content="Upload an EPUB, FB2, or TXT book and get it back as a messenger chat with avatars, bubbles and reactions. Free to start.">
+<meta property="og:image" content="https://bookstery.com/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bookstery: a book turned into a messenger chat">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="uk_UA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bookstery — A book that reads like a chat">
+<meta name="twitter:description" content="Upload an EPUB, FB2, or TXT book and get it back as a messenger chat with avatars, bubbles and reactions. Free to start.">
+<meta name="twitter:image" content="https://bookstery.com/og-image.png">
+<meta name="twitter:image:alt" content="Bookstery: a book turned into a messenger chat">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Bookstery",
+      "url": "https://bookstery.com/",
+      "description": "Upload an EPUB, FB2, or TXT book and Bookstery turns its dialogue into a messenger chat with avatars, bubbles and reactions. Export to HTML, PDF or EPUB.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Requires a modern web browser",
+      "inLanguage": ["en", "uk"],
+      "image": "https://bookstery.com/og-image.png",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "description": "Free Lite mode; paid Medium and Pro modes available for higher accuracy."
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Which books can I upload?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": ".epub, .fb2 and .txt files. Books with lots of dialogue work best."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is it free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, in Lite mode. Medium and Pro are paid, but they recognise speakers more accurately."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if it mixes up the characters?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You can parse the book again with another mode. Pro is the most accurate."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where can I take the result?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You can download HTML, PDF or EPUB. HTML opens in any browser and EPUB in any e-reader."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Neucha&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1c2d5a;
+  --ink-soft: #4a5a85;
+  --paper: #fdfcf5;
+  --grid: rgba(70, 130, 200, 0.16);
+  --sticky: #fff3a3;
+  --bubble-r: #dcecff;
+  --accent: #c0262d;
+  --green: #15803d;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: 'Neucha', 'Comic Sans MS', cursive, 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji';
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  font-size: 19px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+a { color: inherit; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+.hand { font-family: 'Caveat', 'Comic Sans MS', cursive; font-weight: 700; }
+
+/* top bar */
+header.top { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; gap: 12px; }
+.logo { font-family: 'Caveat', cursive; font-weight: 700; font-size: 34px; text-decoration: none; }
+.logo span { color: var(--accent); }
+.langs { display: flex; border: 2px solid var(--ink); border-radius: 14px 16px 12px 18px; overflow: hidden; background: #fff; }
+.langs a {
+  font: inherit; font-size: 17px; text-decoration: none; background: transparent; color: var(--ink);
+  padding: 6px 14px; display: inline-block;
+}
+.langs a[aria-current="page"] { background: var(--ink); color: #fff; }
+
+/* hero */
+.hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; padding: 36px 0 56px; }
+h1 { font-family: 'Caveat', cursive; font-weight: 700; font-size: clamp(44px, 6vw, 68px); line-height: 1.02; margin: 0 0 18px; }
+h1 mark { background: linear-gradient(transparent 55%, var(--sticky) 55%); color: inherit; padding: 0 4px; }
+.lead { font-size: 21px; color: var(--ink-soft); margin: 0 0 28px; max-width: 32em; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+.btn {
+  display: inline-block; text-decoration: none; font-size: 21px; padding: 12px 26px;
+  border: 2px solid var(--ink); border-radius: 18px 22px 16px 20px;
+  background: var(--ink); color: #fff; box-shadow: 4px 4px 0 rgba(28, 45, 90, .22);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+button.btn { font: inherit; font-size: 21px; cursor: pointer; }
+.btn:hover { transform: translate(-1px, -1px); box-shadow: 6px 6px 0 rgba(28, 45, 90, .22); }
+.btn.ghost { background: #fff; color: var(--ink); }
+.note { font-size: 16px; color: var(--ink-soft); margin-top: 14px; }
+
+/* phone with chat */
+.phone {
+  background: var(--paper);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 20px 20px;
+  border: 3px solid var(--ink); border-radius: 34px 38px 32px 36px;
+  padding: 18px 14px 22px; box-shadow: 8px 8px 0 rgba(28, 45, 90, .16);
+  max-width: 430px; margin-left: auto; transform: rotate(1deg);
+}
+.phone-top { text-align: center; font-family: 'Caveat', cursive; font-weight: 700; font-size: 22px; border-bottom: 2px dashed #b6c4e0; padding-bottom: 8px; margin-bottom: 6px; }
+.msg { display: flex; align-items: flex-end; margin: 16px 0; }
+.msg.r { justify-content: flex-end; }
+.av {
+  width: 34px; height: 34px; flex-shrink: 0; display: grid; place-items: center;
+  border: 2px solid var(--ink); border-radius: 48% 52% 46% 54%;
+  font-family: 'Caveat', cursive; font-weight: 700; font-size: 19px; margin: 0 7px;
+}
+.col { display: flex; flex-direction: column; max-width: 80%; }
+.msg.r .col { align-items: flex-end; }
+.who { font-family: 'Caveat', cursive; font-weight: 700; font-size: 18px; line-height: 1.1; margin-bottom: 4px; }
+.b {
+  padding: 8px 13px; font-size: 16px; line-height: 1.45; background: #fff;
+  border: 2px solid var(--ink); border-radius: 16px 20px 18px 3px; box-shadow: 3px 3px 0 rgba(28, 45, 90, .14);
+}
+.msg.r .b { background: var(--bubble-r); border-color: #2b4a8f; border-radius: 20px 16px 3px 18px; box-shadow: -3px 3px 0 rgba(28, 45, 90, .14); }
+.typing { display: inline-flex; gap: 4px; padding: 12px 14px; }
+.typing i { width: 7px; height: 7px; border-radius: 50%; background: #2b4a8f; opacity: .35; animation: blink 1.2s infinite; }
+.typing i:nth-child(2) { animation-delay: .2s; }
+.typing i:nth-child(3) { animation-delay: .4s; }
+@keyframes blink { 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .typing i { animation: none; opacity: .6; } .btn { transition: none; } }
+
+/* sections */
+section { padding: 56px 0; }
+h2 { font-family: 'Caveat', cursive; font-weight: 700; font-size: clamp(36px, 4.6vw, 50px); line-height: 1.05; margin: 0 0 10px; }
+.sub { color: var(--ink-soft); margin: 0 0 34px; max-width: 40em; }
+
+.sticky {
+  background: var(--sticky); color: #3d3a22; padding: 18px 22px;
+  box-shadow: 2px 5px 12px rgba(60, 50, 0, .18);
+}
+
+/* steps */
+.steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; counter-reset: s; }
+.steps li { counter-increment: s; position: relative; padding-top: 34px; }
+.steps li:nth-child(odd) { transform: rotate(-0.8deg); }
+.steps li:nth-child(even) { transform: rotate(0.7deg); }
+.steps li::before {
+  content: counter(s); position: absolute; top: -18px; left: 18px;
+  width: 44px; height: 44px; display: grid; place-items: center;
+  background: #fff; border: 2px solid var(--ink); border-radius: 48% 52% 46% 54%;
+  font-family: 'Caveat', cursive; font-weight: 700; font-size: 26px; color: var(--accent);
+}
+.steps h3 { font-family: 'Caveat', cursive; font-weight: 700; font-size: 28px; margin: 0 0 6px; line-height: 1.1; color: var(--ink); }
+.steps p { margin: 0; font-size: 17px; }
+code { font-family: inherit; background: rgba(255,255,255,.7); border: 1px dashed #b3a64a; padding: 0 5px; border-radius: 5px; }
+
+/* features */
+.features { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.card {
+  background: #fff; border: 2px solid var(--ink); border-radius: 18px 22px 20px 16px;
+  padding: 18px; box-shadow: 4px 4px 0 rgba(28, 45, 90, .12);
+}
+.card .ico { font-size: 30px; line-height: 1; }
+.card h3 { font-family: 'Caveat', cursive; font-weight: 700; font-size: 26px; margin: 10px 0 4px; line-height: 1.1; }
+.card p { margin: 0; font-size: 16px; color: var(--ink-soft); }
+
+/* faq */
+details {
+  background: #fff; border: 2px solid var(--ink); border-radius: 16px 20px 18px 14px;
+  padding: 14px 20px; margin-bottom: 14px; box-shadow: 3px 3px 0 rgba(28, 45, 90, .12);
+}
+summary { cursor: pointer; font-size: 20px; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: "✏️ "; }
+details[open] summary { margin-bottom: 8px; }
+details p { margin: 0; color: var(--ink-soft); font-size: 17px; }
+
+.final { text-align: center; padding: 64px 0 40px; }
+.final .sticky { display: inline-block; transform: rotate(-1deg); padding: 34px 40px; max-width: 680px; }
+.final h2 { margin-bottom: 14px; }
+footer { text-align: center; font-size: 15px; color: var(--ink-soft); padding: 26px 0 40px; }
+.footer-links { margin-top: 8px; display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; }
+.footer-links a { text-decoration: none; border-bottom: 1px dashed currentColor; }
+.footer-links a:hover { color: var(--ink); }
+
+@media (max-width: 860px) {
+  .hero { grid-template-columns: 1fr; }
+  .phone { margin: 0 auto; transform: none; }
+  .steps { grid-template-columns: 1fr; gap: 34px; }
+  .features { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 480px) {
+  body { font-size: 17px; }
+  .features { grid-template-columns: 1fr; }
+  .final .sticky { padding: 26px 20px; }
+}
+
+/* story chat on the landing */
+.cast { list-style: none; padding: 0; margin: 0 0 34px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.cast li { display: flex; gap: 12px; align-items: flex-start; font-size: 16px; color: var(--ink-soft); }
+.cast li b { color: var(--ink); font-family: 'Caveat', cursive; font-size: 24px; line-height: 1.1; }
+.cast .av { margin: 0; width: 44px; height: 44px; font-size: 22px; }
+.chatbook {
+  max-width: 760px; margin: 0 auto; position: relative;
+  background: var(--paper);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  border: 3px solid var(--ink); border-radius: 26px 30px 24px 28px;
+  padding: 22px 22px 30px; box-shadow: 8px 8px 0 rgba(28, 45, 90, .14);
+}
+.chatbook-top { text-align: center; font-family: 'Caveat', cursive; font-weight: 700; font-size: 26px; border-bottom: 2px dashed #b6c4e0; padding-bottom: 10px; margin-bottom: 8px; }
+.chatbook .msg { margin: 22px 0; }
+.chatbook .av { width: 42px; height: 42px; font-size: 22px; margin: 0 10px; }
+.chatbook .who { font-size: 21px; }
+.chatbook .b { font-size: 18px; padding: 11px 16px; }
+.chatbook .col { max-width: 78%; }
+.sys {
+  text-align: center; font-size: 17px; line-height: 1.5; margin: 30px auto; padding: 10px 20px; max-width: 88%;
+  color: #3d3a22; background: var(--sticky); box-shadow: 2px 4px 10px rgba(60, 50, 0, .18); transform: rotate(-0.6deg);
+}
+.sys::before { content: "* "; } .sys::after { content: " *"; }
+.final-sys { font-size: 19px; }
+.final-sys::before, .final-sys::after { content: ""; }
+.chatbook.collapsed { max-height: 980px; overflow: hidden; }
+.chatbook.collapsed::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 220px;
+  background: linear-gradient(rgba(253, 252, 245, 0), var(--paper) 85%); border-radius: 0 0 24px 28px;
+}
+.more { text-align: center; margin-top: 22px; }
+.more[hidden] { display: none; }
+@media (max-width: 860px) { .cast { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 480px) {
+  .cast { grid-template-columns: 1fr; }
+  .chatbook { padding: 16px 10px 24px; }
+  .chatbook .av { width: 34px; height: 34px; font-size: 18px; margin: 0 6px; }
+  .chatbook .col { max-width: 84%; }
+  .chatbook .b { font-size: 16px; padding: 9px 12px; }
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="/">Book<span>stery</span>.com</a>
+    <nav class="langs" aria-label="Language">
+      <a href="/uk/" hreflang="uk">UA</a>
+      <a href="/" hreflang="en" aria-current="page">EN</a>
+    </nav>
+  </header>
+</div>
+
+<main>
+  <!-- HERO -->
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <h1>A book that reads like a <mark>chat</mark></h1>
+        <p class="lead">Upload a book and Bookstery finds the characters and their lines, then turns the dialogue into a messenger chat with avatars, bubbles and reactions. It reads as easily as a group chat with friends.</p>
+        <div class="cta-row">
+          <a class="btn" rel="nofollow" data-google-login href="https://api.bookstery.com/api/v1/auth/login-via-google?redirect_url=https%3A%2F%2Fbookstery.com%2Fdashboard">Try it for free</a>
+          <a class="btn ghost" href="#how">How does it work?</a>
+        </div>
+        <p class="note">Sign in with Google · .epub, .fb2, .txt · export to HTML, PDF, EPUB</p>
+      </div>
+
+      <div class="phone" aria-label="Chat preview">
+        <div class="phone-top">The Road to Letterburg</div>
+        <div class="msg">
+          <div class="av" style="background:#dff5e3">K</div>
+          <div class="col"><div class="who" style="color:var(--green)">Krayolla</div>
+          <div class="b">Almost there, folks! I drew a map: Letterburg is right over that hill! 🖍️</div></div>
+        </div>
+        <div class="msg">
+          <div class="av" style="background:#ffe1e1">J</div>
+          <div class="col"><div class="who" style="color:var(--accent)">Jenny</div>
+          <div class="b">Krayolla, the river on your map is purple and the sun rises in the north.</div></div>
+        </div>
+        <div class="msg">
+          <div class="av" style="background:#dff5e3">K</div>
+          <div class="col"><div class="who" style="color:var(--green)">Krayolla</div>
+          <div class="b">That's artistic vision!</div></div>
+        </div>
+        <div class="msg">
+          <div class="av" style="background:#ffe8d1">S</div>
+          <div class="col"><div class="who" style="color:#c2410c">Spatifablax</div>
+          <div class="b">I made a playlist, “Road to Letterburg”. 47 hours long. We are on track 3.</div></div>
+        </div>
+        <div class="msg">
+          <div class="av" style="background:#ffe1e1">J</div>
+          <div class="col"><div class="who" style="color:var(--accent)">Jenny</div>
+          <div class="b">Remind me why we're going there? I've got 14 paper books in my backpack and I can't feel my shoulders.</div></div>
+        </div>
+        <div class="msg">
+          <div class="av" style="background:#3a3550;color:#fff3a3">D</div>
+          <div class="col"><div class="b typing" aria-label="typing"><i></i><i></i><i></i></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STORY -->
+  <section id="story">
+    <div class="wrap">
+      <h2>The Road to Letterburg</h2>
+      <p class="sub">This is what a book looks like in Bookstery. Three friends walk to Letterburg to get the app, and a Murkling sneaks after them looking for a profit.</p>
+      <ul class="cast">
+        <li class="card"><div class="av" style="background:#ffe1e1">J</div><div><b>Jenny</b><br>bookworm and sceptic who carries 14 paper books in her backpack</div></li>
+        <li class="card"><div class="av" style="background:#dff5e3">K</div><div><b>Krayolla</b><br>draws everything in crayon, even maps (wrong ones)</div></li>
+        <li class="card"><div class="av" style="background:#ffe8d1">S</div><div><b>Spatifablax</b><br>has a playlist for every situation</div></li>
+        <li class="card"><div class="av" style="background:#3a3550;color:#fff3a3">D</div><div><b>Mr. Dark</b><br>a big-eared Murkling merchant with a thick accent who quotes the Dark Price List and loves all things dark</div></li>
+      </ul>
+      <div class="chatbook" id="chatbook">
+        <div class="chatbook-top">Chapter 1</div>
+        <div class="msg">
+          <div class="av" style="background:#dff5e3">K</div>
+          <div class="col"><div class="who" style="color:var(--green)">Krayolla</div>
+          <div class="b">Almost there, folks! I drew a map: Letterburg is right over that hill! 🖍️</div></div>
+        </div>
+        <div class="msg">
+          <div class="av" style="background:#ffe1e1">J</div>
+          <div class="col"><div class="who" style="color:var(--accent)">Jenny</div>
+          <div class="b">Krayolla, the river on your map is purple and the sun rises in the north.</div></div>
+        </div>
+        <div class="msg">
+          <div class="av" style="background:#dff5e3">K</div>
+          <div class="col"><div class="who" style="color:var(--green)">Krayolla</div>
+          <div class="b">That's artistic vision!</div></div>
+        </div>
+        <div class="msg">
+          <div class="av" style="background:#ffe8d1">S</div>
+          <div class="col"><div class="who" style="color:#c2410c">Spatifablax</div>
+          <div class="b">I made a playlist, “Road to Letterburg”. 47 hours long. We are on track 3.</div></div>
+        </div>
+        <div class="msg">
+          <div class="av" style="background:#ffe1e1">J</div>
+          <div class="col"><div class="who" style="color:var(--accent)">Jenny</div>
+          <div class="b">Remind me why we're going there? I've got 14 paper books in my backpack and I can't feel my shoulders.</div></div>
+        </div>
+        <div class="msg">
+          <div class="av" style="background:#dff5e3">K</div>
+          <div class="col"><div class="who" style="color:var(--green)">Krayolla</div>
+          <div class="b">Because that's where you get Bookstery.com! Books that read like a messenger chat!</div></div>
+        </div>
+        <div class="sys">Out of the dark bushes, rubbing his hands, steps a Murkling</div>
+        <div class="msg r">
+          <div class="col"><div class="who" style="color:#4c3d8f">Mr. Dark</div>
+          <div class="b">Hellou, yung peoples! Just passing by, totally by accident. Rule #7 of the Dark Price List: “Ears open, wallet closed.” And my ears, as you see, are very open.</div></div>
+          <div class="av" style="background:#3a3550;color:#fff3a3">D</div>
+        </div>
+        <div class="msg">
+          <div class="av" style="background:#ffe1e1">J</div>
+          <div class="col"><div class="who" style="color:var(--accent)">Jenny</div>
+          <div class="b">Who are you?</div></div>
+        </div>
+        <div class="msg r">
+          <div class="col"><div class="who" style="color:#4c3d8f">Mr. Dark</div>
+          <div class="b">Mister Dark. Specialist in profit. I hear: “Bookstery”, “Letterburg”… Rule #22: “Where people talk, money walks.” And zis wind, it smells of profit!</div></div>
+          <div class="av" style="background:#3a3550;color:#fff3a3">D</div>
+        </div>
+        <div class="msg">
+          <div class="av" style="background:#ffe8d1">S</div>
+          <div class="col"><div class="who" style="color:#c2410c">Spatifablax</div>
+          <div class="b">Why “Dark”, though?</div></div>
+        </div>
+        <div class="msg r">
+          <div class="col"><div class="who" style="color:#4c3d8f">Mr. Dark</div>
+          <div class="b">Rule #48: “Smile in the dark: nobody sees, nobody asks.” Very convenient!</div></div>
+          <div class="av" style="background:#3a3550;color:#fff3a3">D</div>
+        </div>
+        <div class="msg r">
+          <div class="col"><div class="who" style="color:#4c3d8f">Mr. Dark</div>
+          <div class="b">I make you deal: I sell you map to Letterburg. Only three gold buttons.</div></div>
+          <div class="av" style="background:#3a3550;color:#fff3a3">D</div>
+        </div>
+        <div class="msg">
+          <div class="av" style="background:#dff5e3">K</div>
+          <div class="col"><div class="who" style="color:var(--green)">Krayolla</div>
+          <div class="b">We already have a map! Look, with the purple river.</div></div>
+        </div>
+        <div class="msg r">
+          <div class="col"><div class="who" style="color:#4c3d8f">Mr. Dark</div>
+          <div class="b">Zis? Rule #239: “Wrong label, right price.” I buy from you for half a button, I sell as “author's limited edition”.</div></div>
+          <div class="av" style="background:#3a3550;color:#fff3a3">D</div>
+        </div>
+        <div class="msg">
+          <div class="av" style="background:#ffe8d1">S</div>
+          <div class="col"><div class="who" style="color:#c2410c">Spatifablax</div>
+          <div class="b">Oh, I have a track for this. Playlist “I'm Being Scammed”, 12 songs.</div></div>
+        </div>
+        <div class="sys">The city gates. A sign: “Bookstery.com opens in your browser. You didn't have to walk here”</div>
+        <div class="msg">
+          <div class="av" style="background:#ffe1e1">J</div>
+          <div class="col"><div class="who" style="color:var(--accent)">Jenny</div>
+          <div class="b">…So I carried 14 books for three days, and we could have just opened a website?</div></div>
+        </div>
+        <div class="msg">
+          <div class="av" style="background:#dff5e3">K</div>
+          <div class="col"><div class="who" style="color:var(--green)">Krayolla</div>
+          <div class="b">But it was a lovely walk! And I drew six sunsets.</div></div>
+        </div>
+        <div class="msg r">
+          <div class="col"><div class="who" style="color:#4c3d8f">Mr. Dark</div>
+          <div class="b">Stop-stop-stop. How much it costs?</div></div>
+          <div class="av" style="background:#3a3550;color:#fff3a3">D</div>
+        </div>
+        <div class="msg">
+          <div class="av" style="background:#ffe8d1">S</div>
+          <div class="col"><div class="who" style="color:#c2410c">Spatifablax</div>
+          <div class="b">It's free to start. You upload a book and it turns into a chat.</div></div>
+        </div>
+        <div class="msg r">
+          <div class="col"><div class="who" style="color:#4c3d8f">Mr. Dark</div>
+          <div class="b">Free?! Rule #1: “A Murkling without profit is just a shadow”… So what am I now, just a shadow?</div></div>
+          <div class="av" style="background:#3a3550;color:#fff3a3">D</div>
+        </div>
+        <div class="msg">
+          <div class="av" style="background:#ffe1e1">J</div>
+          <div class="col"><div class="who" style="color:var(--accent)">Jenny</div>
+          <div class="b">It has 21 templates, too. Even “Noir”. Very, very dark.</div></div>
+        </div>
+        <div class="msg r">
+          <div class="col"><div class="who" style="color:#4c3d8f">Mr. Dark</div>
+          <div class="b">…Dark? Rule #74: “Who knows more, sells dearer.” So, how you say, reading is also profit. Okay, give it. Only tell nobody zat Mister Dark took something and paid nothing.</div></div>
+          <div class="av" style="background:#3a3550;color:#fff3a3">D</div>
+        </div>
+        <div class="sys final-sys">The end. Skip the trip to Letterburg and open Bookstery now!</div>
+      </div>
+      <div class="more"><button type="button" class="btn ghost" id="chatbook-more">Keep reading ↓</button></div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how">
+    <div class="wrap">
+      <h2>So what do I do here?</h2>
+      <p class="sub">Six steps from book to chat. It takes a few minutes, and no trip to Letterburg is required.</p>
+      <ol class="steps">
+        <li class="sticky">
+          <h3>Sign in</h3>
+          <p>Click “Sign in with Google”. No new password to invent.</p>
+        </li>
+        <li class="sticky">
+          <h3>Upload a book</h3>
+          <p>Drop in an <code>.epub</code>, <code>.fb2</code> or <code>.txt</code> file. Your own novel works too.</p>
+        </li>
+        <li class="sticky">
+          <h3>Pick a mode</h3>
+          <p><b>Lite</b> is free. <b>Medium</b> and <b>Pro</b> are paid, but they are better at working out who said what.</p>
+        </li>
+        <li class="sticky">
+          <h3>Meet the cast</h3>
+          <p>Check the characters it found and give each one an avatar, from the gallery or your own image.</p>
+        </li>
+        <li class="sticky">
+          <h3>Choose a style</h3>
+          <p>21 templates, including notebook, chalkboard, coffee, space, noir and typewriter.</p>
+        </li>
+        <li class="sticky">
+          <h3>Read &amp; share</h3>
+          <p>Download the result as HTML, PDF or EPUB. Read it on your phone or send it to friends.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section>
+    <div class="wrap">
+      <h2>Why it works</h2>
+      <p class="sub">Walls of text are hard to read. Everyone has been reading chats for years.</p>
+      <div class="features">
+        <div class="card"><div class="ico" aria-hidden="true">💬</div>
+          <h3>See who's talking</h3>
+          <p>Every character gets a name, a colour and an avatar, so you never lose track of who said what.</p></div>
+        <div class="card"><div class="ico" aria-hidden="true">📱</div>
+          <h3>Made for phones</h3>
+          <p>Pages adapt to any screen, even a small one.</p></div>
+        <div class="card"><div class="ico" aria-hidden="true">🎨</div>
+          <h3>21 templates</h3>
+          <p>There are styles for kids and styles for a late-night noir.</p></div>
+        <div class="card"><div class="ico" aria-hidden="true">🆓</div>
+          <h3>Free to start</h3>
+          <p>Lite mode costs nothing. You only pay for the more accurate Medium and Pro.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap" style="max-width:780px">
+      <h2>Questions</h2>
+      <details>
+        <summary>Which books can I upload?</summary>
+        <p>.epub, .fb2 and .txt files. Books with lots of dialogue work best.</p>
+      </details>
+      <details>
+        <summary>Is it free?</summary>
+        <p>Yes, in Lite mode. Medium and Pro are paid, but they recognise speakers more accurately.</p>
+      </details>
+      <details>
+        <summary>What if it mixes up the characters?</summary>
+        <p>You can parse the book again with another mode. Pro is the most accurate.</p>
+      </details>
+      <details>
+        <summary>Where can I take the result?</summary>
+        <p>You can download HTML, PDF or EPUB. HTML opens in any browser and EPUB in any e-reader.</p>
+      </details>
+    </div>
+  </section>
+
+  <div class="wrap final">
+    <div class="sticky">
+      <h2>Skip the trip to Letterburg</h2>
+      <p style="margin:0 0 22px">Bookstery runs right in your browser: come in and turn your first book into a chat.</p>
+      <a class="btn" rel="nofollow" href="https://bookstery.com/dashboard">Open Bookstery.com</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div>© Bookstery.com · All characters are fictional; any resemblance to real people is a coincidence.</div>
+  <nav class="footer-links" aria-label="Legal">
+    <a href="/privacy/">Privacy Policy</a>
+    <a href="/terms/">Terms of Service</a>
+  </nav>
+</footer>
+
+<script>
+/* Google OAuth: change these two URLs for your environment */
+var BOOKSTERY = {
+  apiUrl: 'https://api.bookstery.com', // where FastAPI serves /api/v1 (APP_URL)
+  appUrl: 'https://bookstery.com/dashboard' // where the user lands after signing in
+};
+(function () {
+  document.querySelectorAll('[data-google-login]').forEach(function (a) {
+    var url = new URL('/api/v1/auth/login-via-google', BOOKSTERY.apiUrl);
+    url.searchParams.set('redirect_url', BOOKSTERY.appUrl);
+    // on OAuth error the API sends the user back here with ?error=...
+    if (/^https?:$/.test(location.protocol)) {
+      url.searchParams.set('fallback_url', location.origin + location.pathname);
+    }
+    a.href = url.toString();
+  });
+})();
+(function () {
+  var book = document.getElementById('chatbook');
+  var more = document.getElementById('chatbook-more');
+  if (!book || !more) return;
+  book.classList.add('collapsed');
+  more.addEventListener('click', function () {
+    book.classList.remove('collapsed');
+    more.parentNode.hidden = true;
+  });
+})();
+</script>
+</body>
+</html>
