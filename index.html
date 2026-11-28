@@ -230,9 +230,16 @@ details {
   background: #fff; border: 2px solid var(--ink); border-radius: 16px 20px 18px 14px;
   padding: 14px 20px; margin-bottom: 14px; box-shadow: 3px 3px 0 rgba(28, 45, 90, .12);
 }
-summary { cursor: pointer; font-size: 20px; list-style: none; }
+summary { cursor: pointer; font-size: 20px; list-style: none; position: relative; padding-right: 32px; }
 summary::-webkit-details-marker { display: none; }
 summary::before { content: "✏️ "; }
+summary::after {
+  content: ""; position: absolute; right: 4px; top: 50%; width: 9px; height: 9px;
+  border: solid var(--ink); border-width: 0 3px 3px 0;
+  transform: translateY(-75%) rotate(45deg); transition: transform .15s ease;
+}
+details[open] summary::after { transform: translateY(-25%) rotate(225deg); }
+@media (prefers-reduced-motion: reduce) { summary::after { transition: none; } }
 details[open] summary { margin-bottom: 8px; }
 details p { margin: 0; color: var(--ink-soft); font-size: 17px; }
 
@@ -323,6 +330,7 @@ footer { text-align: center; font-size: 15px; color: var(--ink-soft); padding: 2
           <a class="btn ghost" href="#how">How does it work?</a>
         </div>
         <p class="note">Sign in with Google · .epub, .fb2, .txt · export to HTML, PDF, EPUB</p>
+        <p class="note">By continuing, you agree to our <a href="https://bookstery.com/terms/">Terms of Service</a> and <a href="https://bookstery.com/privacy/">Privacy Policy</a></p>
       </div>
 
       <div class="phone" aria-label="Chat preview">
@@ -572,7 +580,7 @@ footer { text-align: center; font-size: 15px; color: var(--ink-soft); padding: 2
 
   <div class="wrap final">
     <div class="sticky">
-      <h2>Skip the trip to Letterburg</h2>
+      <h2>What would your characters text?</h2>
       <p style="margin:0 0 22px">Bookstery runs right in your browser: come in and turn your first book into a chat.</p>
       <a class="btn" rel="nofollow" href="https://bookstery.com/dashboard">Open Bookstery.com</a>
     </div>

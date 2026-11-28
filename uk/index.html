@@ -230,9 +230,16 @@ details {
   background: #fff; border: 2px solid var(--ink); border-radius: 16px 20px 18px 14px;
   padding: 14px 20px; margin-bottom: 14px; box-shadow: 3px 3px 0 rgba(28, 45, 90, .12);
 }
-summary { cursor: pointer; font-size: 20px; list-style: none; }
+summary { cursor: pointer; font-size: 20px; list-style: none; position: relative; padding-right: 32px; }
 summary::-webkit-details-marker { display: none; }
 summary::before { content: "✏️ "; }
+summary::after {
+  content: ""; position: absolute; right: 4px; top: 50%; width: 9px; height: 9px;
+  border: solid var(--ink); border-width: 0 3px 3px 0;
+  transform: translateY(-75%) rotate(45deg); transition: transform .15s ease;
+}
+details[open] summary::after { transform: translateY(-25%) rotate(225deg); }
+@media (prefers-reduced-motion: reduce) { summary::after { transition: none; } }
 details[open] summary { margin-bottom: 8px; }
 details p { margin: 0; color: var(--ink-soft); font-size: 17px; }
 
@@ -323,6 +330,7 @@ footer { text-align: center; font-size: 15px; color: var(--ink-soft); padding: 2
           <a class="btn ghost" href="#how">Як це працює?</a>
         </div>
         <p class="note">Вхід через Google · .epub, .fb2, .txt · експорт у HTML, PDF, EPUB</p>
+        <p class="note">Продовжуючи, ви погоджуєтесь з нашими <a href="https://bookstery.com/uk/terms/">Умовами використання</a> та <a href="https://bookstery.com/uk/privacy/">Політикою конфіденційності</a></p>
       </div>
 
       <div class="phone" aria-label="Попередній перегляд чату">
@@ -572,7 +580,7 @@ footer { text-align: center; font-size: 15px; color: var(--ink-soft); padding: 2
 
   <div class="wrap final">
     <div class="sticky">
-      <h2>Не йди в Буквоград</h2>
+      <h2>Що напишуть у чаті твої герої?</h2>
       <p style="margin:0 0 22px">Bookstery відкривається просто в браузері: заходь і перетвори першу книжку на чат.</p>
       <a class="btn" rel="nofollow" href="https://bookstery.com/dashboard">Відкрити Bookstery.com</a>
     </div>
