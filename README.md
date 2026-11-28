@@ -14,14 +14,15 @@ This repository holds the static marketing site for [bookstery.com](https://book
 2. **Upload a book** as `.epub`, `.fb2` or `.txt`.
 3. **Pick a mode.** **Lite** is free. **Medium** and **Pro** are paid and are more accurate at working out who said what.
 4. **Set up the cast.** Review the characters Bookstery found and give each one an avatar, either from the gallery or your own image.
-5. **Choose a style** from 21 templates, including notebook, chalkboard, coffee, space, noir and typewriter.
+5. **Choose a style** from the ready-made templates, including notebook, chalkboard, coffee, space, noir and typewriter. Or build your own in the template constructor, by hand or by describing it in words and letting AI set it up. You can save up to 5 of your own templates.
 6. **Download and share** the result as HTML, PDF or EPUB.
 
 ### Highlights
 
 - 💬 **Every character is easy to tell apart,** with their own name, colour and avatar.
 - 📱 **Mobile-first:** pages adapt to any screen size.
-- 🎨 **21 templates,** from playful styles for kids to late-night noir.
+- 🎨 **Ready-made templates,** from playful styles for kids to late-night noir.
+- ✨ **Design your own style with AI:** describe it in words and fine-tune it in the constructor.
 - 🆓 **Free to start:** Lite mode costs nothing.
 - 🔁 **Results can be improved:** re-parse a book with a more accurate mode if the speakers come out mixed up.
 
