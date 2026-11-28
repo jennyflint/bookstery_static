@@ -36,6 +36,7 @@ This repository holds the static marketing site for [bookstery.com](https://book
 │   └── terms/index.html
 ├── privacy/index.html    # Privacy Policy
 ├── terms/index.html      # Terms of Service
+├── favicon.ico           # Site icon (same file as the Nuxt app's)
 ├── og-image.png          # 1200×630 link preview for Discord, Telegram, X, etc.
 ├── robots.txt
 └── sitemap.xml           # Includes hreflang alternates for en / uk
@@ -56,7 +57,6 @@ Then open <http://localhost:8080>.
 ## Deployment notes
 
 - **Upload the folder to the root of `https://bookstery.com/`.** The canonical URLs, `og:image` and the sitemap all use absolute `https://bookstery.com/...` addresses.
-- **Add `favicon.ico` to the root.** The pages link to `/favicon.ico`, but the file is not in this repository.
 - **"Try it for free" starts Google sign-in** on the API at `https://api.bookstery.com/api/v1/auth/login-via-google`. After sign-in it sends the user to `https://bookstery.com/dashboard`. Both URLs are set in the `BOOKSTERY` config object near the end of `index.html` and `uk/index.html`.
 - **Refresh cached link previews after changing `og-image.png`.** Use `@WebpageBot` for Telegram, or add a query string such as `?v=2` to the link.
 
