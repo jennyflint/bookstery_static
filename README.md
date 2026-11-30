@@ -37,13 +37,14 @@ This repository holds the static marketing site for [bookstery.com](https://book
 │   └── terms/index.html
 ├── privacy/index.html    # Privacy Policy
 ├── terms/index.html      # Terms of Service
+├── fonts/                # Self-hosted Caveat and Neucha (woff2) with their OFL licences
 ├── favicon.ico           # Site icon (same file as the Nuxt app's)
 ├── og-image.png          # 1200×630 link preview for Discord, Telegram, X, etc.
 ├── robots.txt
 └── sitemap.xml           # Includes hreflang alternates for en / uk
 ```
 
-Each page is plain HTML with inline CSS and JavaScript. There is no build step and no dependencies apart from Google Fonts.
+Each page is plain HTML with inline CSS and JavaScript. There is no build step and no external dependencies; fonts are served from `/fonts/`.
 
 ## Run locally
 

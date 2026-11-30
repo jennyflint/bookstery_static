@@ -38,6 +38,12 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "WebSite",
+      "name": "Bookstery",
+      "alternateName": "Bookstery.com",
+      "url": "https://bookstery.com/"
+    },
+    {
       "@type": "WebApplication",
       "name": "Bookstery",
       "url": "https://bookstery.com/",
@@ -103,10 +109,16 @@
 }
 </script>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Neucha&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/neucha-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/caveat-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* self-hosted fonts (SIL OFL, see /fonts/OFL-*.txt) */
+@font-face { font-family: 'Caveat'; font-weight: 700; font-display: swap; src: url(/fonts/caveat-cyrillic.woff2) format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Caveat'; font-weight: 700; font-display: swap; src: url(/fonts/caveat-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Neucha'; font-weight: 400; font-display: swap; src: url(/fonts/neucha-cyrillic.woff2) format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Neucha'; font-weight: 400; font-display: swap; src: url(/fonts/neucha-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+/* set by the script below while fonts load; never applied without JS */
+.fonts-loading body { visibility: hidden; }
 :root {
   --ink: #1c2d5a;
   --ink-soft: #4a5a85;
@@ -167,7 +179,10 @@ button.btn { font: inherit; font-size: 21px; cursor: pointer; }
 .note { font-size: 16px; color: var(--ink-soft); margin-top: 14px; }
 
 /* hero illustration */
-.hero-art { display: block; width: 100%; max-width: 460px; height: auto; margin-left: auto; }
+.hero-art { position: relative; width: 100%; max-width: 460px; margin-left: auto; }
+.hero-art svg { display: block; width: 100%; height: auto; }
+/* same box as x=68 y=26 w=326 h=354 in the 460x470 SVG */
+.hero-art img { position: absolute; left: 14.783%; top: 5.532%; width: 70.87%; height: 75.319%; object-fit: contain; }
 
 /* chat */
 .msg { display: flex; align-items: flex-end; margin: 16px 0; }
@@ -303,6 +318,20 @@ footer { text-align: center; font-size: 15px; color: var(--ink-soft); padding: 2
   .chatbook .b { font-size: 16px; padding: 9px 12px; }
 }
 </style>
+<script>
+// Wait for the preloaded fonts (1.5 s at most) so text doesn't reflow when they arrive.
+(function () {
+  var root = document.documentElement;
+  if (!document.fonts || !document.fonts.load || !window.Promise) return;
+  function show() { root.classList.remove('fonts-loading'); }
+  root.classList.add('fonts-loading');
+  setTimeout(show, 1500);
+  Promise.all([
+    document.fonts.load('400 1em Neucha', 'A'),
+    document.fonts.load('700 1em Caveat', 'A')
+  ]).then(show, show);
+})();
+</script>
 </head>
 <body>
 
@@ -331,7 +360,8 @@ footer { text-align: center; font-size: 15px; color: var(--ink-soft); padding: 2
         <p class="note">By continuing, you agree to our <a href="https://bookstery.com/terms/">Terms of Service</a> and <a href="https://bookstery.com/privacy/">Privacy Policy</a></p>
       </div>
 
-      <svg class="hero-art" viewBox="0 0 460 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Green kitten mascot sitting on an open book">
+      <div class="hero-art" role="img" aria-label="Green kitten mascot sitting on an open book">
+      <svg viewBox="0 0 460 470" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <g stroke="#1c2d5a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
 
           <!-- open book -->
@@ -343,9 +373,8 @@ footer { text-align: center; font-size: 15px; color: var(--ink-soft); padding: 2
             <path d="M312 339 C340 335 366 337 390 344 M254 372 C292 356 348 354 390 364 M254 392 C292 376 348 374 390 384 M254 412 C276 403 300 398 326 397"/>
           </g>
 
-          <!-- mascot sitting on the pages -->
+          <!-- mascot shadow; the mascot itself is the <picture> below -->
           <ellipse fill="#1c2d5a" fill-opacity=".14" stroke="none" cx="218" cy="370" rx="104" ry="13"/>
-          <image href="mascot.webp" x="68" y="26" width="326" height="354"/>
 
           <!-- sparkles -->
           <g stroke-width="2.5">
@@ -355,6 +384,12 @@ footer { text-align: center; font-size: 15px; color: var(--ink-soft); padding: 2
           </g>
         </g>
       </svg>
+      <!-- hidden on phones: the empty data URI keeps them from downloading the mascot -->
+      <picture>
+        <source media="(max-width: 860px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
+        <img src="/mascot.webp" width="652" height="708" alt="">
+      </picture>
+      </div>
     </div>
   </div>
 
